@@ -56,9 +56,9 @@ final readonly class AthleteReservation
             firstName: $data['FirstName'],
             dateOfBirth: self::parseDate($data['DOB'] ?? null, 'm/d/Y'),
             discipline: Discipline::fromApi($data['Discipline']),
-            memberType: MemberType::tryFrom($data['MemberType']),
+            memberType: MemberType::tryFrom($data['MemberType'] ?? ''),
             internationalMember: (bool) ($data['InternationalMember'] ?? false),
-            status: MemberStatus::tryFrom($data['Status']),
+            status: MemberStatus::tryFrom($data['Status'] ?? ''),
             registrationDate: self::parseDateTime($data['RegDate'] ?? null),
             apparatus: $data['Apparatus'] ?? null,
             level: $data['Level'],
@@ -66,8 +66,8 @@ final readonly class AthleteReservation
             scratched: (bool) ($data['Scratched'] ?? false),
             scratchDate: self::parseDateTime($data['ScratchDate'] ?? null),
             modifiedDate: self::parseDateTime($data['ModifiedDate'] ?? null),
-            memberTypeRaw: $data['MemberType'],
-            statusRaw: $data['Status'],
+            memberTypeRaw: $data['MemberType'] ?? null,
+            statusRaw: $data['Status'] ?? null,
         );
     }
 

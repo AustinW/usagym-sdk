@@ -60,7 +60,7 @@ final readonly class VerificationResult
             clubNames: $data['ClubName'] ?? [],
             clubStatuses: $data['ClubStatus'] ?? [],
             internationalClubs: $data['InternationalClub'] ?? [],
-            memberType: MemberType::tryFrom($data['MemberType']),
+            memberType: MemberType::tryFrom($data['MemberType'] ?? ''),
             disciplines: $data['Discipline'] ?? [],
             level: $data['Level'] ?? null,
             internationalMember: ($data['InternationalMember'] ?? 'No') === 'Yes',
@@ -70,7 +70,7 @@ final readonly class VerificationResult
                 ? (bool) $data['Certification']['valid']
                 : null,
             certificationLevels: $data['Certification']['levels'] ?? null,
-            memberTypeRaw: $data['MemberType'],
+            memberTypeRaw: $data['MemberType'] ?? null,
         );
     }
 
