@@ -56,7 +56,7 @@ final readonly class GroupReservation
             groupName: $data['GroupName'],
             groupType: $data['GroupType'],
             discipline: Discipline::fromApi($data['Discipline']),
-            status: MemberStatus::tryFrom($data['Status']),
+            status: MemberStatus::tryFrom($data['Status'] ?? ''),
             registrationDate: self::parseDateTime($data['RegDate'] ?? null),
             apparatus: $data['Apparatus'] ?? null,
             level: $data['Level'],
@@ -65,7 +65,7 @@ final readonly class GroupReservation
             scratched: (bool) ($data['Scratched'] ?? false),
             scratchDate: self::parseDateTime($data['ScratchDate'] ?? null),
             modifiedDate: self::parseDateTime($data['ModifiedDate'] ?? null),
-            statusRaw: $data['Status'],
+            statusRaw: $data['Status'] ?? null,
         );
     }
 

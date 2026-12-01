@@ -48,15 +48,15 @@ final readonly class CoachReservation
             lastName: $data['LastName'],
             firstName: $data['FirstName'],
             discipline: Discipline::fromApi($data['Discipline']),
-            memberType: MemberType::tryFrom($data['MemberType']),
+            memberType: MemberType::tryFrom($data['MemberType'] ?? ''),
             internationalMember: (bool) ($data['InternationalMember'] ?? false),
-            status: MemberStatus::tryFrom($data['Status']),
+            status: MemberStatus::tryFrom($data['Status'] ?? ''),
             registrationDate: self::parseDateTime($data['RegDate'] ?? null),
             scratched: (bool) ($data['Scratched'] ?? false),
             scratchDate: self::parseDateTime($data['ScratchDate'] ?? null),
             modifiedDate: self::parseDateTime($data['ModifiedDate'] ?? null),
-            memberTypeRaw: $data['MemberType'],
-            statusRaw: $data['Status'],
+            memberTypeRaw: $data['MemberType'] ?? null,
+            statusRaw: $data['Status'] ?? null,
         );
     }
 
