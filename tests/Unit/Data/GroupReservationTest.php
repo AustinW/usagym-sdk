@@ -118,12 +118,12 @@ describe('GroupReservation', function () {
             expect($group->status->value)->toBe('Active');
         });
 
-        it('degrades an unrecognized status to null while preserving the raw code', function () {
+        it('degrades an unrecognized status to Unknown while preserving the raw code', function () {
             $data = loadFixture('group.json');
             $data['Status'] = 'Deceased';
             $group = GroupReservation::fromArray($data);
 
-            expect($group->status)->toBeNull();
+            expect($group->status)->toBe(MemberStatus::Unknown);
             expect($group->statusRaw)->toBe('Deceased');
             expect($group->groupName)->toBe('ABC Junior Group');
         });
@@ -243,7 +243,7 @@ describe('GroupReservation', function () {
             $data['Status'] = 'SomeNewStatusUsagAddedLater';
             $group = GroupReservation::fromArray($data);
 
-            expect($group->status)->toBeNull();
+            expect($group->status)->toBe(MemberStatus::Unknown);
             expect($group->canCompete())->toBeFalse();
         });
     });

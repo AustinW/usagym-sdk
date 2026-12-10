@@ -60,7 +60,7 @@ final readonly class VerificationResult
             clubNames: $data['ClubName'] ?? [],
             clubStatuses: $data['ClubStatus'] ?? [],
             internationalClubs: $data['InternationalClub'] ?? [],
-            memberType: MemberType::tryFrom($data['MemberType'] ?? ''),
+            memberType: is_scalar($data['MemberType'] ?? null) ? MemberType::tryFrom((string) $data['MemberType']) : null,
             disciplines: $data['Discipline'] ?? [],
             level: $data['Level'] ?? null,
             internationalMember: ($data['InternationalMember'] ?? 'No') === 'Yes',
@@ -70,7 +70,7 @@ final readonly class VerificationResult
                 ? (bool) $data['Certification']['valid']
                 : null,
             certificationLevels: $data['Certification']['levels'] ?? null,
-            memberTypeRaw: $data['MemberType'] ?? null,
+            memberTypeRaw: is_scalar($data['MemberType'] ?? null) ? (string) $data['MemberType'] : null,
         );
     }
 

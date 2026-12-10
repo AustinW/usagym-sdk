@@ -152,22 +152,22 @@ describe('JudgeReservation', function () {
             expect($judge->status->value)->toBe('Active');
         });
 
-        it('degrades an unrecognized member type to null while preserving the raw code', function () {
+        it('degrades an unrecognized member type to Unknown while preserving the raw code', function () {
             $data = loadFixture('judge.json');
             $data['MemberType'] = 'SOMENEWMEMBERTYPE';
             $judge = JudgeReservation::fromArray($data);
 
-            expect($judge->memberType)->toBeNull();
+            expect($judge->memberType)->toBe(MemberType::Unknown);
             expect($judge->memberTypeRaw)->toBe('SOMENEWMEMBERTYPE');
             expect($judge->lastName)->toBe('Davis');
         });
 
-        it('degrades an unrecognized status to null while preserving the raw code', function () {
+        it('degrades an unrecognized status to Unknown while preserving the raw code', function () {
             $data = loadFixture('judge.json');
             $data['Status'] = 'Deceased';
             $judge = JudgeReservation::fromArray($data);
 
-            expect($judge->status)->toBeNull();
+            expect($judge->status)->toBe(MemberStatus::Unknown);
             expect($judge->statusRaw)->toBe('Deceased');
             expect($judge->lastName)->toBe('Davis');
         });

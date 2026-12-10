@@ -111,22 +111,22 @@ describe('AthleteReservation', function () {
             expect($athlete->status->value)->toBe('Active');
         });
 
-        it('degrades an unrecognized member type to null while preserving the raw code', function () {
+        it('degrades an unrecognized member type to Unknown while preserving the raw code', function () {
             $data = loadFixture('athlete.json');
             $data['MemberType'] = 'SOMENEWMEMBERTYPE';
             $athlete = AthleteReservation::fromArray($data);
 
-            expect($athlete->memberType)->toBeNull();
+            expect($athlete->memberType)->toBe(MemberType::Unknown);
             expect($athlete->memberTypeRaw)->toBe('SOMENEWMEMBERTYPE');
             expect($athlete->lastName)->toBe('Smith');
         });
 
-        it('degrades an unrecognized status to null while preserving the raw code', function () {
+        it('degrades an unrecognized status to Unknown while preserving the raw code', function () {
             $data = loadFixture('athlete.json');
             $data['Status'] = 'Deceased';
             $athlete = AthleteReservation::fromArray($data);
 
-            expect($athlete->status)->toBeNull();
+            expect($athlete->status)->toBe(MemberStatus::Unknown);
             expect($athlete->statusRaw)->toBe('Deceased');
             expect($athlete->lastName)->toBe('Smith');
         });
@@ -268,7 +268,7 @@ describe('AthleteReservation', function () {
             $data['Status'] = 'SomeNewStatusUsagAddedLater';
             $athlete = AthleteReservation::fromArray($data);
 
-            expect($athlete->status)->toBeNull();
+            expect($athlete->status)->toBe(MemberStatus::Unknown);
             expect($athlete->canCompete())->toBeFalse();
         });
     });

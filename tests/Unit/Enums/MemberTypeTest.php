@@ -6,8 +6,8 @@ use AustinW\UsaGym\Enums\MemberType;
 
 describe('MemberType', function () {
     describe('enum cases', function () {
-        it('has exactly 10 cases', function () {
-            expect(MemberType::cases())->toHaveCount(10);
+        it('has exactly 11 cases', function () {
+            expect(MemberType::cases())->toHaveCount(11);
         });
 
         it('has Athlete case with correct value', function () {
@@ -248,12 +248,12 @@ describe('MemberType', function () {
     });
 
     describe('role categorization consistency', function () {
-        it('ensures active member types have exactly 5 cases', function () {
+        it('ensures active member types have exactly 6 cases', function () {
             $activeTypes = array_filter(
                 MemberType::cases(),
                 fn (MemberType $type) => !$type->isDeprecated()
             );
-            expect($activeTypes)->toHaveCount(5);
+            expect($activeTypes)->toHaveCount(6);
         });
 
         it('ensures deprecated member types have exactly 5 cases', function () {

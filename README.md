@@ -230,13 +230,13 @@ $athlete->fullName();        // "John Doe"
 $athlete->dateOfBirth;       // DateTimeImmutable
 $athlete->discipline;        // Discipline enum
 $athlete->level;             // "Gold"
-$athlete->status;            // ?MemberStatus enum — null if USAG returns a code this SDK doesn't model
+$athlete->status;            // MemberStatus enum — Unknown if USAG returns a code this SDK doesn't model
 $athlete->statusRaw;         // ?string — the raw API value, null only if USAG sent none
 $athlete->canCompete();      // bool
 
 // CoachReservation (coach list rows carry PRO, or JPRO for a junior coach)
-$coach->memberType?->isCoach();       // true for CCOACH, PRO, JPRO (and legacy INST, IFCO)
-$coach->memberType?->isJuniorCoach(); // true for JPRO only
+$coach->memberType->isCoach();        // true for CCOACH, PRO, JPRO (and legacy INST, IFCO)
+$coach->memberType->isJuniorCoach();  // true for JPRO only
 
 // ClubReservation
 $club->clubId;

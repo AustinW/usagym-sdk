@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use AustinW\UsaGym\Data\CoachReservation;
+use AustinW\UsaGym\Data\VerificationResult;
 use AustinW\UsaGym\Enums\MemberStatus;
 use AustinW\UsaGym\Enums\MemberType;
 
@@ -39,9 +40,46 @@ it('reads the "Not a member" status as not in good standing', function () {
 it('does not throw on a list row with an unknown status', function () {
     $coach = CoachReservation::fromArray([...loadFixture('coach.json'), 'Status' => 'Retired']);
 
-    expect($coach->status)->toBeNull();
+    expect($coach->status)->toBe(MemberStatus::Unknown);
     expect($coach->statusRaw)->toBe('Retired');
     expect($coach->memberType)->toBe(MemberType::CompetitiveCoach);
+});
+
+it('reads a numeric status or member type on a list row as Unknown', function () {
+    $coach = CoachReservation::fromArray([...loadFixture('coach.json'), 'Status' => 99, 'MemberType' => 99]);
+
+    expect($coach->status)->toBe(MemberStatus::Unknown);
+    expect($coach->statusRaw)->toBe('99');
+    expect($coach->memberType)->toBe(MemberType::Unknown);
+    expect($coach->memberTypeRaw)->toBe('99');
+});
+
+it('reads a non-scalar status or member type on a list row as Unknown', function () {
+    $coach = CoachReservation::fromArray([...loadFixture('coach.json'), 'Status' => ['Active'], 'MemberType' => ['PRO']]);
+
+    expect($coach->status)->toBe(MemberStatus::Unknown);
+    expect($coach->statusRaw)->toBeNull();
+    expect($coach->memberType)->toBe(MemberType::Unknown);
+    expect($coach->memberTypeRaw)->toBeNull();
+});
+
+it('reads a numeric verification member type as null', function () {
+    $result = VerificationResult::fromArray([...loadFixture('verification.json'), 'MemberType' => 99]);
+
+    expect($result->memberType)->toBeNull();
+    expect($result->memberTypeRaw)->toBe('99');
+});
+
+it('gives the safe answer for an Unknown status and type', function () {
+    expect(MemberStatus::Unknown->isProblem())->toBeTrue();
+    expect(MemberStatus::Unknown->isGoodStanding())->toBeFalse();
+    expect(MemberStatus::Unknown->canParticipate())->toBeFalse();
+
+    expect(MemberType::Unknown->label())->toBe('Unknown');
+    expect(MemberType::Unknown->isCoach())->toBeFalse();
+    expect(MemberType::Unknown->isJuniorCoach())->toBeFalse();
+    expect(MemberType::Unknown->isJudge())->toBeFalse();
+    expect(MemberType::Unknown->isAthlete())->toBeFalse();
 });
 
 it('marks only JPRO as a junior coach', function () {

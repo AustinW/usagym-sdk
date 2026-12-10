@@ -20,6 +20,17 @@ enum MemberType: string
     case InternationalAthlete = 'IFAT'; // Deprecated 21/22 season
     case InternationalTrainee = 'INTR'; // Deprecated 20/21 season
 
+    // A list row whose type this SDK does not know (or that has none)
+    case Unknown = 'UNKNOWN';
+
+    /**
+     * Read an API value; anything unrecognised, missing or non-scalar is Unknown
+     */
+    public static function orUnknown(mixed $value): self
+    {
+        return (is_scalar($value) ? self::tryFrom((string) $value) : null) ?? self::Unknown;
+    }
+
     /**
      * Get the display name
      */
@@ -36,6 +47,7 @@ enum MemberType: string
             self::InternationalJudge => 'International Judge (Deprecated)',
             self::InternationalAthlete => 'International Athlete (Deprecated)',
             self::InternationalTrainee => 'International Trainee (Deprecated)',
+            self::Unknown => 'Unknown',
         };
     }
 
