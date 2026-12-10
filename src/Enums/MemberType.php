@@ -13,8 +13,8 @@ enum MemberType: string
     // Deprecated types (kept for backward compatibility with historical data),
     // except PRO and JPRO: every coach list row (reservations/coach) carries one
     case Instructor = 'INST';           // Deprecated 21/22 season
-    case JuniorProfessional = 'JPRO';   // Coach of 16 or 17
-    case Professional = 'PRO';          // Coach of 18 or older
+    case JuniorProfessional = 'JPRO';   // Junior coach, 16 or 17
+    case Professional = 'PRO';          // Professional member
     case InternationalCoach = 'IFCO';   // Deprecated 21/22 season
     case InternationalJudge = 'IFJO';   // Deprecated 21/22 season
     case InternationalAthlete = 'IFAT'; // Deprecated 21/22 season

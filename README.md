@@ -234,6 +234,10 @@ $athlete->status;            // ?MemberStatus enum — null if USAG returns a co
 $athlete->statusRaw;         // ?string — the raw API value, null only if USAG sent none
 $athlete->canCompete();      // bool
 
+// CoachReservation (coach list rows carry PRO, or JPRO for a junior coach)
+$coach->memberType?->isCoach();       // true for CCOACH, PRO, JPRO (and legacy INST, IFCO)
+$coach->memberType?->isJuniorCoach(); // true for JPRO only
+
 // ClubReservation
 $club->clubId;
 $club->clubName;
@@ -244,8 +248,7 @@ $club->location();           // "City, ST"
 $result->eligible;
 $result->ineligibleReason;
 $result->memberType;         // ?MemberType — null when USAG sends none (e.g. "Wrong Member Type")
-$result->memberType?->isCoach();       // CCOACH, PRO, JPRO (and legacy INST, IFCO)
-$result->memberType?->isJuniorCoach(); // JPRO only (16 or 17); verification/coach returns CCOACH for both
+$result->memberType?->isCoach(); // verification/coach returns CCOACH for adult and junior coaches
 $result->certificationValid;
 $result->certificationLevels;
 ```
