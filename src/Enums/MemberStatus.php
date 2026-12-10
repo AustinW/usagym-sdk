@@ -13,6 +13,7 @@ enum MemberStatus: string
     case Suspended = 'Suspended';
     case Terminated = 'Terminated';
     case Approval = 'Approval';
+    case NotAMember = 'Not a member';
 
     /**
      * Check if the member is in good standing

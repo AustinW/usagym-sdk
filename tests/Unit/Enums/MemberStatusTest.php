@@ -6,8 +6,8 @@ use AustinW\UsaGym\Enums\MemberStatus;
 
 describe('MemberStatus', function () {
     describe('enum cases', function () {
-        it('has exactly 7 cases', function () {
-            expect(MemberStatus::cases())->toHaveCount(7);
+        it('has exactly 8 cases', function () {
+            expect(MemberStatus::cases())->toHaveCount(8);
         });
 
         it('has Active case with correct value', function () {

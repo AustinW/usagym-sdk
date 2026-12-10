@@ -230,7 +230,8 @@ $athlete->fullName();        // "John Doe"
 $athlete->dateOfBirth;       // DateTimeImmutable
 $athlete->discipline;        // Discipline enum
 $athlete->level;             // "Gold"
-$athlete->status;            // MemberStatus enum
+$athlete->status;            // ?MemberStatus enum — null if USAG returns a code this SDK doesn't model
+$athlete->statusRaw;         // ?string — the raw API value, null only if USAG sent none
 $athlete->canCompete();      // bool
 
 // ClubReservation
@@ -242,6 +243,9 @@ $club->location();           // "City, ST"
 // VerificationResult
 $result->eligible;
 $result->ineligibleReason;
+$result->memberType;         // ?MemberType — null when USAG sends none (e.g. "Wrong Member Type")
+$result->memberType?->isCoach();       // CCOACH, PRO, JPRO (and legacy INST, IFCO)
+$result->memberType?->isJuniorCoach(); // JPRO only (16 or 17); verification/coach returns CCOACH for both
 $result->certificationValid;
 $result->certificationLevels;
 ```
