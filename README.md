@@ -56,6 +56,14 @@ $exists = $usagym->person()->exists(
 );
 ```
 
+### Sanction Details
+
+```php
+// The meet record; meetDirectorEmail is null when USAG has none
+$details = $usagym->sanctions(58025)->details();
+$details->meetDirectorEmail;
+```
+
 ### Sanction Reservations
 
 ```php
