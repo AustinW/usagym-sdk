@@ -5,12 +5,17 @@ declare(strict_types=1);
 namespace AustinW\UsaGym\Resources;
 
 use AustinW\UsaGym\UsaGym;
+use AustinW\UsaGym\Data\SanctionDetails;
+use AustinW\UsaGym\Concerns\ResolvesDtoOrThrows;
+use AustinW\UsaGym\Requests\Sanction\GetSanctionRequest;
 
 /**
  * Resource for sanction-specific operations
  */
 class SanctionResource
 {
+    use ResolvesDtoOrThrows;
+
     public function __construct(
         protected readonly UsaGym $connector,
         protected readonly int $sanctionId,
@@ -22,6 +27,16 @@ class SanctionResource
     public function getSanctionId(): int
     {
         return $this->sanctionId;
+    }
+
+    /**
+     * The meet record of this sanction, with the meet director
+     *
+     * @throws \AustinW\UsaGym\Exceptions\UsaGymException
+     */
+    public function details(): SanctionDetails
+    {
+        return $this->resolveDto($this->connector->send(new GetSanctionRequest($this->sanctionId)));
     }
 
     /**

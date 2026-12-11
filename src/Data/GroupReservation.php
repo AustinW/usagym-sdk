@@ -34,6 +34,7 @@ final readonly class GroupReservation
         public bool $scratched,
         public ?DateTimeImmutable $scratchDate,
         public ?DateTimeImmutable $modifiedDate,
+        public ?string $statusRaw = null,
     ) {}
 
     /**
@@ -55,7 +56,7 @@ final readonly class GroupReservation
             groupName: $data['GroupName'],
             groupType: $data['GroupType'],
             discipline: Discipline::fromApi($data['Discipline']),
-            status: MemberStatus::from($data['Status']),
+            status: MemberStatus::orUnknown($data['Status'] ?? null),
             registrationDate: self::parseDateTime($data['RegDate'] ?? null),
             apparatus: $data['Apparatus'] ?? null,
             level: $data['Level'],
@@ -64,6 +65,7 @@ final readonly class GroupReservation
             scratched: (bool) ($data['Scratched'] ?? false),
             scratchDate: self::parseDateTime($data['ScratchDate'] ?? null),
             modifiedDate: self::parseDateTime($data['ModifiedDate'] ?? null),
+            statusRaw: is_scalar($data['Status'] ?? null) ? (string) $data['Status'] : null,
         );
     }
 
