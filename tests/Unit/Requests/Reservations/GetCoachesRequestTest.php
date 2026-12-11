@@ -5,6 +5,7 @@ declare(strict_types=1);
 use AustinW\UsaGym\Requests\Reservations\GetCoachesRequest;
 use AustinW\UsaGym\Data\CoachReservation;
 use AustinW\UsaGym\UsaGym;
+use AustinW\UsaGym\Exceptions\ApiException;
 use Saloon\Enums\Method;
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
@@ -170,7 +171,8 @@ describe('GetCoachesRequest::createDtoFromResponse', function () {
             ->and($result)->toBeEmpty();
     });
 
-    it('returns empty array when reservations key is missing', function () {
+    // A missing key is not an empty list: a caller storing the list would drop every row.
+    it('throws when reservations key is missing', function () {
         $mockClient = new MockClient([
             GetCoachesRequest::class => MockResponse::make([
                 'data' => [],
@@ -180,9 +182,7 @@ describe('GetCoachesRequest::createDtoFromResponse', function () {
         $connector = new UsaGym('test-user', 'test-pass');
         $connector->withMockClient($mockClient);
 
-        $result = $connector->send(new GetCoachesRequest(58025))->dto();
-
-        expect($result)->toBeArray()
-            ->and($result)->toBeEmpty();
+        expect(fn () => $connector->send(new GetCoachesRequest(58025))->dto())
+            ->toThrow(ApiException::class, 'without data.reservations');
     });
 });
