@@ -10,14 +10,26 @@ enum MemberType: string
     case CompetitiveCoach = 'CCOACH';
     case Judge = 'JUDGE';
 
-    // Deprecated types (kept for backward compatibility with historical data)
+    // Deprecated types (kept for backward compatibility with historical data),
+    // except PRO and JPRO: every coach list row (reservations/coach) carries one
     case Instructor = 'INST';           // Deprecated 21/22 season
-    case JuniorProfessional = 'JPRO';   // Deprecated 21/22 season
-    case Professional = 'PRO';          // Deprecated 21/22 season
+    case JuniorProfessional = 'JPRO';   // Junior coach, 16 or 17
+    case Professional = 'PRO';          // Professional member
     case InternationalCoach = 'IFCO';   // Deprecated 21/22 season
     case InternationalJudge = 'IFJO';   // Deprecated 21/22 season
     case InternationalAthlete = 'IFAT'; // Deprecated 21/22 season
     case InternationalTrainee = 'INTR'; // Deprecated 20/21 season
+
+    // A list row whose type this SDK does not know (or that has none)
+    case Unknown = 'UNKNOWN';
+
+    /**
+     * Read an API value; anything unrecognised, missing or non-scalar is Unknown
+     */
+    public static function orUnknown(mixed $value): self
+    {
+        return (is_scalar($value) ? self::tryFrom((string) $value) : null) ?? self::Unknown;
+    }
 
     /**
      * Get the display name
@@ -29,12 +41,13 @@ enum MemberType: string
             self::CompetitiveCoach => 'Competitive Coach',
             self::Judge => 'Judge',
             self::Instructor => 'Instructor (Deprecated)',
-            self::JuniorProfessional => 'Junior Professional (Deprecated)',
-            self::Professional => 'Professional (Deprecated)',
+            self::JuniorProfessional => 'Junior Professional',
+            self::Professional => 'Professional',
             self::InternationalCoach => 'International Coach (Deprecated)',
             self::InternationalJudge => 'International Judge (Deprecated)',
             self::InternationalAthlete => 'International Athlete (Deprecated)',
             self::InternationalTrainee => 'International Trainee (Deprecated)',
+            self::Unknown => 'Unknown',
         };
     }
 
@@ -45,8 +58,6 @@ enum MemberType: string
     {
         return in_array($this, [
             self::Instructor,
-            self::JuniorProfessional,
-            self::Professional,
             self::InternationalCoach,
             self::InternationalJudge,
             self::InternationalAthlete,
@@ -73,9 +84,19 @@ enum MemberType: string
     {
         return in_array($this, [
             self::CompetitiveCoach,
+            self::Professional,
+            self::JuniorProfessional,
             self::Instructor,
             self::InternationalCoach,
         ]);
+    }
+
+    /**
+     * Check if this member type is a junior coach (16 or 17)
+     */
+    public function isJuniorCoach(): bool
+    {
+        return $this === self::JuniorProfessional;
     }
 
     /**
@@ -85,8 +106,6 @@ enum MemberType: string
     {
         return in_array($this, [
             self::Judge,
-            self::Professional,
-            self::JuniorProfessional,
             self::InternationalJudge,
         ]);
     }

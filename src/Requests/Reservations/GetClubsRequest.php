@@ -7,6 +7,7 @@ namespace AustinW\UsaGym\Requests\Reservations;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
+use AustinW\UsaGym\Exceptions\ApiException;
 use AustinW\UsaGym\Data\ClubReservation;
 
 /**
@@ -48,7 +49,13 @@ class GetClubsRequest extends Request
      */
     public function createDtoFromResponse(Response $response): array
     {
-        $reservations = $response->json('data.reservations') ?? [];
+        $reservations = $response->json('data.reservations');
+
+        // A list with no `reservations` is not an empty list: a caller that stores the list would
+        // drop every row. An empty list arrives as `"reservations": []`.
+        if (! is_array($reservations)) {
+            throw new ApiException('USA Gymnastics API answered without data.reservations.', $response, null, $response->status());
+        }
 
         return array_map(
             fn(array $item) => ClubReservation::fromArray($item),

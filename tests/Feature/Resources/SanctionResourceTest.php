@@ -164,3 +164,48 @@ describe('SanctionResource', function () {
         });
     });
 });
+
+describe('details() method', function () {
+    it('reads the meet director from the meet record', function () {
+        $mockClient = new MockClient([
+            '*' => MockResponse::make(['status' => 'success', 'data' => [
+                'SanctionID' => 58025, 'Name' => 'Test Invitational', 'MeetDirectorID' => 123456,
+                'MeetDirectorName' => 'Pat Doe', 'MeetDirectorEmail' => ' Director@Example.test ',
+            ]], 200),
+        ]);
+        $connector = new UsaGym('test-user', 'test-pass');
+        $connector->withMockClient($mockClient);
+
+        $details = $connector->sanctions(58025)->details();
+
+        expect($details->sanctionId)->toBe(58025)
+            ->and($details->meetDirectorId)->toBe('123456')
+            ->and($details->meetDirectorEmail)->toBe('Director@Example.test');
+        $mockClient->assertSent(fn ($request): bool => $request->resolveEndpoint() === '/sanction/58025');
+    });
+
+    it('reads a missing or empty director email as null', function (array $data) {
+        $connector = new UsaGym('test-user', 'test-pass');
+        $connector->withMockClient(new MockClient(['*' => MockResponse::make(['status' => 'success', 'data' => $data], 200)]));
+
+        expect($connector->sanctions(58025)->details()->meetDirectorEmail)->toBeNull();
+    })->with([
+        'missing' => [['SanctionID' => 58025]],
+        'empty' => [['SanctionID' => 58025, 'MeetDirectorEmail' => '']],
+        'null' => [['SanctionID' => 58025, 'MeetDirectorEmail' => null]],
+    ]);
+
+    it('throws with the status when USAG refuses the sanction', function () {
+        $connector = new UsaGym('test-user', 'test-pass');
+        $connector->withMockClient(new MockClient(['*' => MockResponse::make(['status' => 'error', 'message' => 'Scorsync is not set', 'code' => 403], 403)]));
+
+        expect(fn () => $connector->sanctions(58025)->details())->toThrow(\AustinW\UsaGym\Exceptions\AuthenticationException::class);
+    });
+
+    it('throws when the answer has no data', function () {
+        $connector = new UsaGym('test-user', 'test-pass');
+        $connector->withMockClient(new MockClient(['*' => MockResponse::make(['status' => 'success'], 200)]));
+
+        expect(fn () => $connector->sanctions(58025)->details())->toThrow(\AustinW\UsaGym\Exceptions\ApiException::class, 'without data');
+    });
+});

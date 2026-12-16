@@ -30,6 +30,8 @@ final readonly class CoachReservation
         public bool $scratched,
         public ?DateTimeImmutable $scratchDate,
         public ?DateTimeImmutable $modifiedDate,
+        public ?string $memberTypeRaw = null,
+        public ?string $statusRaw = null,
     ) {}
 
     /**
@@ -46,13 +48,15 @@ final readonly class CoachReservation
             lastName: $data['LastName'],
             firstName: $data['FirstName'],
             discipline: Discipline::fromApi($data['Discipline']),
-            memberType: MemberType::from($data['MemberType']),
+            memberType: MemberType::orUnknown($data['MemberType'] ?? null),
             internationalMember: (bool) ($data['InternationalMember'] ?? false),
-            status: MemberStatus::from($data['Status']),
+            status: MemberStatus::orUnknown($data['Status'] ?? null),
             registrationDate: self::parseDateTime($data['RegDate'] ?? null),
             scratched: (bool) ($data['Scratched'] ?? false),
             scratchDate: self::parseDateTime($data['ScratchDate'] ?? null),
             modifiedDate: self::parseDateTime($data['ModifiedDate'] ?? null),
+            memberTypeRaw: is_scalar($data['MemberType'] ?? null) ? (string) $data['MemberType'] : null,
+            statusRaw: is_scalar($data['Status'] ?? null) ? (string) $data['Status'] : null,
         );
     }
 

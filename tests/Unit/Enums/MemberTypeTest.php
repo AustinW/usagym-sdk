@@ -6,8 +6,8 @@ use AustinW\UsaGym\Enums\MemberType;
 
 describe('MemberType', function () {
     describe('enum cases', function () {
-        it('has exactly 10 cases', function () {
-            expect(MemberType::cases())->toHaveCount(10);
+        it('has exactly 11 cases', function () {
+            expect(MemberType::cases())->toHaveCount(11);
         });
 
         it('has Athlete case with correct value', function () {
@@ -68,12 +68,12 @@ describe('MemberType', function () {
             expect(MemberType::Instructor->label())->toBe('Instructor (Deprecated)');
         });
 
-        it('returns "Junior Professional (Deprecated)" for JuniorProfessional', function () {
-            expect(MemberType::JuniorProfessional->label())->toBe('Junior Professional (Deprecated)');
+        it('returns "Junior Professional" for JuniorProfessional', function () {
+            expect(MemberType::JuniorProfessional->label())->toBe('Junior Professional');
         });
 
-        it('returns "Professional (Deprecated)" for Professional', function () {
-            expect(MemberType::Professional->label())->toBe('Professional (Deprecated)');
+        it('returns "Professional" for Professional', function () {
+            expect(MemberType::Professional->label())->toBe('Professional');
         });
 
         it('returns "International Coach (Deprecated)" for InternationalCoach', function () {
@@ -110,12 +110,12 @@ describe('MemberType', function () {
             expect(MemberType::Instructor->isDeprecated())->toBeTrue();
         });
 
-        it('returns true for JuniorProfessional', function () {
-            expect(MemberType::JuniorProfessional->isDeprecated())->toBeTrue();
+        it('returns false for JuniorProfessional', function () {
+            expect(MemberType::JuniorProfessional->isDeprecated())->toBeFalse();
         });
 
-        it('returns true for Professional', function () {
-            expect(MemberType::Professional->isDeprecated())->toBeTrue();
+        it('returns false for Professional', function () {
+            expect(MemberType::Professional->isDeprecated())->toBeFalse();
         });
 
         it('returns true for InternationalCoach', function () {
@@ -186,8 +186,8 @@ describe('MemberType', function () {
             expect(MemberType::Judge->isCoach())->toBeFalse();
         });
 
-        it('returns false for Professional', function () {
-            expect(MemberType::Professional->isCoach())->toBeFalse();
+        it('returns true for Professional', function () {
+            expect(MemberType::Professional->isCoach())->toBeTrue();
         });
 
         it('returns false for InternationalAthlete', function () {
@@ -200,12 +200,12 @@ describe('MemberType', function () {
             expect(MemberType::Judge->isJudge())->toBeTrue();
         });
 
-        it('returns true for Professional', function () {
-            expect(MemberType::Professional->isJudge())->toBeTrue();
+        it('returns false for Professional', function () {
+            expect(MemberType::Professional->isJudge())->toBeFalse();
         });
 
-        it('returns true for JuniorProfessional', function () {
-            expect(MemberType::JuniorProfessional->isJudge())->toBeTrue();
+        it('returns false for JuniorProfessional', function () {
+            expect(MemberType::JuniorProfessional->isJudge())->toBeFalse();
         });
 
         it('returns true for InternationalJudge', function () {
@@ -248,20 +248,20 @@ describe('MemberType', function () {
     });
 
     describe('role categorization consistency', function () {
-        it('ensures active member types have exactly 3 cases', function () {
+        it('ensures active member types have exactly 6 cases', function () {
             $activeTypes = array_filter(
                 MemberType::cases(),
                 fn (MemberType $type) => !$type->isDeprecated()
             );
-            expect($activeTypes)->toHaveCount(3);
+            expect($activeTypes)->toHaveCount(6);
         });
 
-        it('ensures deprecated member types have exactly 7 cases', function () {
+        it('ensures deprecated member types have exactly 5 cases', function () {
             $deprecatedTypes = array_filter(
                 MemberType::cases(),
                 fn (MemberType $type) => $type->isDeprecated()
             );
-            expect($deprecatedTypes)->toHaveCount(7);
+            expect($deprecatedTypes)->toHaveCount(5);
         });
 
         it('counts exactly 3 athlete types', function () {
@@ -272,20 +272,20 @@ describe('MemberType', function () {
             expect($athleteTypes)->toHaveCount(3);
         });
 
-        it('counts exactly 3 coach types', function () {
+        it('counts exactly 5 coach types', function () {
             $coachTypes = array_filter(
                 MemberType::cases(),
                 fn (MemberType $type) => $type->isCoach()
             );
-            expect($coachTypes)->toHaveCount(3);
+            expect($coachTypes)->toHaveCount(5);
         });
 
-        it('counts exactly 4 judge types', function () {
+        it('counts exactly 2 judge types', function () {
             $judgeTypes = array_filter(
                 MemberType::cases(),
                 fn (MemberType $type) => $type->isJudge()
             );
-            expect($judgeTypes)->toHaveCount(4);
+            expect($judgeTypes)->toHaveCount(2);
         });
     });
 });

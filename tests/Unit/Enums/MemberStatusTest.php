@@ -6,8 +6,8 @@ use AustinW\UsaGym\Enums\MemberStatus;
 
 describe('MemberStatus', function () {
     describe('enum cases', function () {
-        it('has exactly 7 cases', function () {
-            expect(MemberStatus::cases())->toHaveCount(7);
+        it('has exactly 9 cases', function () {
+            expect(MemberStatus::cases())->toHaveCount(9);
         });
 
         it('has Active case with correct value', function () {
@@ -170,12 +170,12 @@ describe('MemberStatus', function () {
             expect($participatingStatuses)->toHaveCount(2);
         });
 
-        it('counts exactly 3 problem statuses', function () {
+        it('counts exactly 4 problem statuses', function () {
             $problemStatuses = array_filter(
                 MemberStatus::cases(),
                 fn (MemberStatus $status) => $status->isProblem()
             );
-            expect($problemStatuses)->toHaveCount(3);
+            expect($problemStatuses)->toHaveCount(4);
         });
 
         it('problem statuses cannot participate', function () {

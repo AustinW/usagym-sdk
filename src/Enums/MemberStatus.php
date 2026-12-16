@@ -13,6 +13,18 @@ enum MemberStatus: string
     case Suspended = 'Suspended';
     case Terminated = 'Terminated';
     case Approval = 'Approval';
+    case NotAMember = 'Not a member';
+
+    // A list row whose status this SDK does not know (or that has none)
+    case Unknown = 'Unknown';
+
+    /**
+     * Read an API value; anything unrecognised, missing or non-scalar is Unknown
+     */
+    public static function orUnknown(mixed $value): self
+    {
+        return (is_scalar($value) ? self::tryFrom((string) $value) : null) ?? self::Unknown;
+    }
 
     /**
      * Check if the member is in good standing
@@ -42,6 +54,7 @@ enum MemberStatus: string
             self::Banned,
             self::Suspended,
             self::Terminated,
+            self::Unknown,
         ]);
     }
 }
